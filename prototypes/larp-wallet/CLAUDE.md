@@ -28,3 +28,9 @@ State is saved in localStorage under `larpwallet.profiles.v1`.
 ## Live prices
 - Claude artifacts block connections to outside sites, so the artifact always runs on simulated prices. Live prices need a local copy or real web hosting.
 - Pump.fun data: PumpPortal for new launches only, DexScreener for prices, and a labeled simulated trade tape that never moves the price.
+
+## Live prices and charts (changed 2026-12-27)
+- Every line chart goes through `paint()`. While a price view is open, `frame()` redraws it each animation frame. Second-by-second charts trail the feed by `LAG` (1.2s) so the line can glide between real samples; the price text and order fills are not delayed.
+- Price text uses `rollText()` (only changed digits move). Lists use `setHTML()`, which edits cards in place. Don't go back to `innerHTML` for these: it made them blink and could lose taps.
+- Trades for the major coins come from Coinbase's `matches` channel. Its `side` is the resting order's side, so `sell` there means someone bought.
+- Full-screen view (`showFull`) must stay above the sheet (z-index 20), and the Pro chart above that.

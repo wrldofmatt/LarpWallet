@@ -217,7 +217,7 @@ header{overflow-x:auto;scrollbar-width:none}header::-webkit-scrollbar{display:no
 .ktab{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:800;min-height:30px}.ktab span{background:var(--card);padding:5px 9px;border-radius:10px}.ktab span.on{background:var(--green);color:#03261a}.ktab i{font-style:normal;color:var(--mute);margin-right:5px;font-weight:600}.ktab span.on i{color:#03261a}
 .dice{font-size:84px;line-height:1.1;margin:10px 0}
 .todaybtn{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:15px;font-weight:600;color:var(--mute);padding:4px 0;min-height:32px}
-.pro{position:fixed;inset:0;z-index:16;background:#000;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));display:none}
+.pro{position:fixed;inset:0;z-index:23;background:#000;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));display:none}
 .pro.on{display:block}.pro-in{max-width:1100px;margin:0 auto}
 .pro .fs-top .x{margin-left:auto;width:44px;height:44px;border-radius:50%;background:var(--card);font-size:22px;flex:none}
 .pro .price{font-size:clamp(30px,8vw,44px)}
@@ -235,7 +235,7 @@ header{overflow-x:auto;scrollbar-width:none}header::-webkit-scrollbar{display:no
 @media(max-width:480px){.trow i{display:none}.tape-h,.trow{grid-template-columns:58px 32px minmax(0,1.1fr) minmax(0,1fr) minmax(0,.9fr);gap:6px}}
 .dayrow{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;font-size:14px;border-bottom:1px solid #1a1a1a}
 .dbar{height:8px;background:#141414;border-radius:4px;overflow:hidden}.dbar i{display:block;height:100%;border-radius:4px}.dbar i.up{background:var(--green)}.dbar i.dn{background:var(--red)}
-.fl-up{color:var(--green);text-shadow:0 0 12px #2ec08b66}.fl-dn{color:var(--red);text-shadow:0 0 12px #ff4d4f66}
+.fl-up{color:var(--green)}.fl-dn{color:var(--red)}
 .r b{transition:color .5s,text-shadow .5s}
 .livebadge{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-size:12px;font-weight:800;color:var(--green);background:#0f2a1a;padding:4px 10px;border-radius:20px;font-variant-numeric:tabular-nums}
 .livebadge i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1s ease-in-out infinite}
@@ -297,7 +297,7 @@ main{padding:0 20px 120px}
 .ic img{width:100%;height:100%;display:block}
 .ic.sm{width:36px;height:36px}
 .xp{position:absolute;top:0;right:4px;width:44px;height:44px;border-radius:14px;background:#1e1e1ecc;display:grid;place-items:center;z-index:2}
-.fs{position:fixed;inset:0;z-index:15;background:#000;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));display:none}
+.fs{position:fixed;inset:0;z-index:22;background:#000;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));display:none}
 .fs.on{display:block}
 .fs-in{max-width:900px;margin:0 auto}
 .fs-top{display:flex;align-items:center;gap:12px}
@@ -387,22 +387,47 @@ body.mode-wallet .search label,body.mode-wallet .plus{border-radius:10px}
 body.mode-wallet .plus{background:#22d3ee;color:#00222a}
 #tape{display:none;overflow:hidden;white-space:nowrap;margin:-8px 0 14px;border-top:1px solid #1b222b;border-bottom:1px solid #1b222b;background:#050607;font:600 12px/30px var(--mono);mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}
 body.mode-wallet #tape{display:block}
-#tape .tr{display:inline-block;padding-left:100%;animation:tape 38s linear infinite}
+#tape .tr{display:inline-block;animation:tape 70s linear infinite;will-change:transform}#tape em{font-style:normal;display:inline-block;text-align:right;font-variant-numeric:tabular-nums}#tape i{display:inline-block;min-width:7ch}
 #tape span{margin-right:22px;color:#c9d1d9}#tape b{color:#7d8794;font-weight:700;margin-right:6px}#tape i{font-style:normal;margin-left:6px}
 #tape i.pos{color:#16c784}#tape i.neg{color:#ea3943}
-@keyframes tape{to{transform:translateX(-100%)}}
+@keyframes tape{to{transform:translateX(-50%)}}
 .livepx{margin:14px 0 4px;border:1px solid #1b222b;border-radius:12px;background:#050607;padding:12px 14px;font-family:var(--mono);font-variant-numeric:tabular-nums}
 .lp-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.lp-p{font-size:26px;font-weight:800;letter-spacing:-.02em;transition:color .5s;border-radius:6px;padding:0 4px;margin-left:-4px}
-.lp-p.up{color:#16c784;background:#16c7841a}.lp-p.dn{color:#ea3943;background:#ea39431a}
+.lp-p{font-size:26px;font-weight:800;letter-spacing:-.02em}
 .lp-c{font-size:13px;font-weight:700}.lp-c.pos{color:#16c784}.lp-c.neg{color:#ea3943}
-.lp-s{display:block;width:100%;height:46px;margin:8px 0 6px}
+.lp-s{display:block;width:100%;height:64px;margin:8px 0 6px}
 .lp-b{display:flex;align-items:center;gap:8px;font-size:11px;color:#7d8794;letter-spacing:.04em}
 .lp-b .ld{width:7px;height:7px;border-radius:50%;background:#16c784;box-shadow:0 0 8px #16c784;animation:lpb 1s ease-in-out infinite}
 @keyframes lpb{50%{opacity:.3}}
-.lp-b button{margin-left:auto;height:28px;padding:0 10px;border-radius:6px;border:1px solid #22d3ee55;color:#22d3ee;font:700 11px var(--mono);letter-spacing:.06em}
+.lp-b button{width:36px;height:32px;display:grid;place-items:center;border-radius:6px;border:1px solid #22d3ee55;color:#22d3ee}.lp-b #lpR{margin-left:auto}
 .lp-b button.spin svg{animation:lps .7s linear}@keyframes lps{to{transform:rotate(360deg)}}
-.lp-b button svg{vertical-align:-2px;margin-right:4px}
+.price,.bal,.chg,.trow{font-variant-numeric:tabular-nums}
+.dg{display:inline-block;position:relative}
+.dg.in{animation:dgIn .32s cubic-bezier(.2,.8,.3,1),dgTint .9s ease-out}
+.dg.in::before{content:attr(data-o);position:absolute;left:0;top:0;animation:dgOut .32s cubic-bezier(.2,.8,.3,1) forwards}
+.dg.u{--from:.45em;--to:-.45em;--tint:var(--green)}.dg.d{--from:-.45em;--to:.45em;--tint:var(--red)}
+@keyframes dgIn{from{top:var(--from)}to{top:0}}
+@keyframes dgOut{from{opacity:.5}to{opacity:0;transform:translateY(var(--to))}}
+@keyframes dgTint{0%,35%{color:var(--tint)}}
+.ln{color:#2ec08b;transition:color .6s}.ln .halo{animation:halo 1.8s ease-in-out infinite}
+@keyframes halo{50%{opacity:.1}}
+.card .r b{transition:color .6s}
+.flow-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.flow-h h3{margin:0;font-size:16px}
+.flow-h small{color:var(--mute);font-size:12px;font-weight:600}
+.fs .flow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;min-width:0}
+.flow-n{display:flex;justify-content:space-between;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.flow-bar{display:flex;gap:3px;height:6px;margin-bottom:12px}.flow-bar i{border-radius:3px;background:var(--green);flex:1 1 0;transition:flex-grow .6s ease-out}.flow-bar i+i{background:var(--red)}
+.ft-h,.ft{display:grid;grid-template-columns:36px minmax(0,1.1fr) minmax(0,1fr) minmax(0,.8fr) 64px;gap:8px;font-size:12px;align-items:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ft-h{color:var(--mute);font-weight:700;padding:0 0 6px;border-bottom:1px solid var(--line)}
+.ft-h span:nth-child(n+2),.ft span:nth-child(n+2){text-align:right}
+.ft{height:28px;font-weight:600}.ft span{overflow:hidden;text-overflow:ellipsis}
+.ft.in{animation:ftIn .3s ease-out}@keyframes ftIn{from{height:0;opacity:0}}
+.ft-l{height:252px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.ft-l::-webkit-scrollbar{display:none}
+.fs-act{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));margin:16px 0 0!important;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000 14px);z-index:3}
+@media(min-width:900px){.fs-in{max-width:1180px}.fs-main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:stretch}
+ .fs .flow{margin-top:10px;display:flex;flex-direction:column}.ft-l{flex:1 1 0;height:auto;min-height:200px}}
+@media(max-width:899px){.fs .fig{height:min(36vh,320px)}}
+@media(max-width:480px){.ft-h,.ft{grid-template-columns:36px minmax(0,1.2fr) minmax(0,1fr) 66px}.ft-h span:nth-child(3),.ft span:nth-child(3){display:none}}
 .lp-q{margin-top:6px;font-size:12px;color:#9aa4b0}
 body.mode-casino{--bg:#06030c;--card:#140a22;--card2:#1e0f33;--acc:#f5c451;--accInk:#2a1600;--line:#f5c4512b;--mute:#a99bc4;
   background:radial-gradient(120% 60% at 50% -8%,#4a1385 0%,#1a0830 42%,#06030c 78%) fixed,#06030c}
@@ -630,15 +655,17 @@ body.mode-casino #drawer .di:hover,body.mode-casino #drawer .di.on{background:#f
 <div class="fs" id="fs" role="dialog" aria-label="Live market view"><div class="fs-in">
   <div class="fs-top"><div id="fsIc"></div><div><div class="nm" id="fsName"></div><div class="q" id="fsPair"></div></div><button class="x" id="fsX" aria-label="Close full screen">✕</button></div>
   <div class="price" id="fsPrice" style="margin-top:12px">…</div><div class="chg" id="fsChg"></div>
+  <div class="fs-main"><div>
   <div class="fig"><svg id="fsChart"></svg></div>
   <div class="read" id="fsRead">Drag across the chart to read prices</div>
   <div class="rng" id="fsRng"></div>
+  </div><div class="flow" id="fsFlow"></div></div>
   <div class="mode"><span>Tap chart to place:</span>
     <button data-m="sl" style="color:var(--red)">Stop-loss</button>
     <button data-m="tp" style="color:var(--green)">Take-profit</button>
     <button data-m="lb" style="color:var(--acc)">Buy at</button></div>
   <div class="fs-grid" id="fsOrders"></div>
-  <div class="row2" style="margin:16px 0 0"><button class="cta ghost" id="fsSell">Sell now</button><button class="cta" id="fsBuy">Buy now</button></div>
+  <div class="row2 fs-act"><button class="cta ghost" id="fsSell">Sell now</button><button class="cta" id="fsBuy">Buy now</button></div>
 </div></div>
 <div class="gate" id="gate"></div>
 <div class="pro" id="pro" role="dialog" aria-label="Pro chart"></div>
@@ -711,11 +738,25 @@ function totals(){
 
 /* ---------- rendering ---------- */
 let lastTotal=null;
+// rewrite only what changed, so cards don't blink and taps never land on a card that was just replaced
+function morph(a,b){
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName)return a.replaceWith(b);
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  if(a.nodeType!==1)return;
+  if(b.classList.contains('ic')){const h=b.outerHTML;if(a._h!==h){b._h=h;a.replaceWith(b)}return}
+  for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);
+  for(const x of [...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);
+  morphKids(a,b)}
+function morphKids(a,b){const x=[...a.childNodes],y=[...b.childNodes];y.forEach((n,i)=>x[i]?morph(x[i],n):a.appendChild(n));x.slice(y.length).forEach(n=>n.remove())}
+function setHTML(el,html){if(el._last===html)return;el._last=html;const t=document.createElement('template');t.innerHTML=html;morphKids(el,t.content)}
+// price text: only the digits that changed roll into place
+function rollText(el,txt,n){if(!el)return;const now=Date.now();if(el._t===txt&&el.firstChild)return;if(el._at&&now-el._at<380&&el._k===n._k)return;
+  const old=el._k===n._k?el._t:null,dir=n.v>=(el._v||0)?'u':'d';el._t=txt;el._v=n.v;el._k=n._k;el._at=now;
+  if(old==null||old.length!==txt.length||RM()||el.children.length!==txt.length){el.innerHTML=[...txt].map(c=>`<span class="dg">${esc(c)}</span>`).join('');return}
+  for(let i=0;i<txt.length;i++)if(old[i]!==txt[i]){const s=el.children[i],m=document.createElement('span');m.className='dg in '+dir;m.dataset.o=old[i];m.textContent=txt[i];s.replaceWith(m)}}
 function renderHome(){
   const t=totals(),b=$('bal');
-  b.textContent=usd(t.total,2);
-  if(lastTotal!=null&&Math.abs(t.total-lastTotal)>1e-9){b.classList.remove('up','dn');void b.offsetWidth;b.classList.add(t.total>lastTotal?'up':'dn');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('up','dn'),500)}
-  lastTotal=t.total;
+  rollText(b,usd(t.total,2),{v:t.total,_k:PR.active});lastTotal=t.total;
   const c=t.day>=0?'pos':'neg';
   $('chg').innerHTML=`<span class="${c}">${sgn(t.day,Math.abs(t.day)<1&&t.day!==0?6:2)}</span><span class="tag ${c}">${pct(t.dayPct)}</span>`;
   {const r=dayRec(),v=dayPnl(r);$('today').innerHTML=r?`Today <b class="${v>=0?'pos':'neg'}">${sgn(v,2)}</b> <span class="tag ${v>=0?'pos':'neg'}" style="font-size:13px;padding:1px 6px">${pct(dayPct(r))}</span> <span class="acc">›</span>`:'Today …'}
@@ -724,18 +765,18 @@ function renderHome(){
   $('cash').textContent=usd(S.cash,2);
   const f=$('q').value.trim().toLowerCase();
   const rows=Object.keys(S.hold).filter(s=>S.hold[s].qty>0&&match(s,f)).sort((a,b)=>(S.hold[b].qty*(px(b)||0))-(S.hold[a].qty*(px(a)||0)));
-  $('tokens').innerHTML=rows.length?rows.map(s=>{const h=S.hold[s],p=px(s);const v=p?h.qty*p:0,d=p?h.qty*(p-P[s].open):0;
+  setHTML($('tokens'),rows.length?rows.map(s=>{const h=S.hold[s],p=px(s);const v=p?h.qty*p:0,d=p?h.qty*(p-P[s].open):0;
     return `<button class="card" data-s="${s}">${icon(s)}<div><div class="nm">${esc(nameOf(s))}</div><div class="q">${isPump(s)?cmpq(h.qty):qty(h.qty)} ${esc(sym(s))}</div></div>
     <div class="r"><b class="${p?tickFx('v:'+s,v):''}">${p?usd(v,2):'—'}</b><span class="${d>=0?'pos':'neg'}">${p?(Math.abs(d)<.01&&d!==0?(d<0?'-<$0.01':'+<$0.01'):sgn(d,2)):''}</span></div></button>`}).join('')
-    :`<div class="empty">No tokens yet. Tap <b class="acc">+</b> or the Trade tab to buy with your paper cash.</div>`;
+    :`<div class="empty">No tokens yet. Tap <b class="acc">+</b> or the Trade tab to buy with your paper cash.</div>`);
 }
 const match=(s,f)=>!f||sym(s).toLowerCase().includes(f)||nameOf(s).toLowerCase().includes(f);
 function renderMarkets(){
   if(tTab==='pump')return renderPumpList();
   const f=$('q').value.trim().toLowerCase();
-  $('markets').innerHTML=SYMS.filter(s=>match(s,f)).map(s=>{const p=px(s);const ch=p&&P[s].open?(p/P[s].open-1)*100:0;
+  setHTML($('markets'),SYMS.filter(s=>match(s,f)).map(s=>{const p=px(s);const ch=p&&P[s].open?(p/P[s].open-1)*100:0;
     return `<button class="card" data-s="${s}">${icon(s)}<div><div class="nm">${META[s].name}</div><div class="q">${s}${S.hold[s]&&S.hold[s].qty>0?' · held':''}</div></div>
-    <div class="r"><b class="${p?tickFx(s,p):''}">${p?usd(p):'…'}</b><span class="${ch>=0?'pos':'neg'}">${p?pct(ch):''}</span></div></button>`}).join('');
+    <div class="r"><b class="${p?tickFx(s,p):''}">${p?usd(p):'…'}</b><span class="${ch>=0?'pos':'neg'}">${p?pct(ch):''}</span></div></button>`}).join(''));
 }
 function renderHist(){
   const os=S.orders.slice().reverse();
@@ -748,7 +789,9 @@ function renderHist(){
    <div class="r"><b>${esc(h.a)}</b><span class="q">${esc(h.b||'')}</span></div></div>`).join(''):`<div class="empty">No trades yet.</div>`;
 }
 let raf=0;
-function render(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;repricePump();renderHome();renderMarkets();if(open.s)renderDetailLive();if(fs.s)renderFsLive()})}
+let soon=0;
+function renderSoon(){if(!soon)soon=setTimeout(()=>{soon=0;render()},300)} // feed updates: a few redraws a second, not one per trade
+function render(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;repricePump();renderHome();renderMarkets();if(open.s)renderDetailLive();if(fs.s)renderFsLive();wake()})}
 
 /* ---------- live feed (Coinbase public market data) ---------- */
 let ws,simT,gotLive=false;
@@ -757,13 +800,14 @@ function setFeed(m){mode=m;$('dot').className='dot '+(m==='live'?'live':m==='sim
 function connect(){
   try{ws&&ws.close()}catch(e){}
   try{ws=new WebSocket('wss://ws-feed.exchange.coinbase.com')}catch(e){return startSim()}
-  ws.onopen=()=>ws.send(JSON.stringify({type:'subscribe',product_ids:SYMS.map(s=>s+'-USD'),channels:['ticker']}));
+  ws.onopen=()=>ws.send(JSON.stringify({type:'subscribe',product_ids:SYMS.map(s=>s+'-USD'),channels:['ticker','matches']}));
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
-    if(m.type!=='ticker'||!m.product_id)return;const s=m.product_id.split('-')[0];if(!META[s])return;
+    if(!m.product_id)return;const s=m.product_id.split('-')[0];if(!META[s])return;
     const price=+m.price,open=+m.open_24h;if(!price)return;
-    const p0=P[s]&&P[s].price,sz=+m.last_size||0;P[s]={price,open:open||price};
-    pushTrade(s,{t:Date.parse(m.time)||Date.now(),side:p0&&price>p0?'buy':p0&&price<p0?'sell':(m.side==='sell'?'sell':'buy'),qty:sz,price,usd:price*sz,w:''});
-    if(!gotLive){gotLive=true;stopSim()}setFeed('live');pushLive(s,price);checkOrders(s);render()};
+    // every real trade; "side" is the resting order's, so a resting sell means someone bought
+    if(m.type==='match'){const sz=+m.size||0;return pushTrade(s,{t:Date.parse(m.time)||Date.now(),side:m.side==='sell'?'buy':'sell',qty:sz,price,usd:price*sz,w:''})}
+    if(m.type!=='ticker')return;P[s]={price,open:open||price};
+    if(!gotLive){gotLive=true;stopSim()}setFeed('live');pushLive(s,price);checkOrders(s);renderSoon()};
   ws.onclose=()=>{if(mode==='live')setFeed('connecting');setTimeout(()=>{if(document.visibilityState!=='hidden')connect()},3000)};
   ws.onerror=()=>{};
 }
@@ -787,9 +831,9 @@ function tickFx(k,p){const o=LASTP[k],now=Date.now();if(!o||o.p!==p)LASTP[k]={p,
 setInterval(()=>{const now=Date.now();
   for(const k in P){const p=P[k]&&P[k].price;if(!p)continue;const a=SEC[k]||(SEC[k]=[]);a.push([now,p]);if(a.length>900)a.shift()}
   if(proK)drawPro();
-  if(CH.s&&CH.range==='1S')CH.pts=(SEC[CH.s]||[]).slice(-120);
+  if(CH.s&&CH.range==='1S')CH.pts=(SEC[CH.s]||[]).slice(-130);
   const vm=viewedMint(),unlisted=vm&&!(META['pump:'+vm]||{}).listed;
-  document.querySelectorAll('[data-live]').forEach(e=>{e.textContent=unlisted?'Launch price · waiting for DexScreener':'LIVE · '+new Date(now).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})});
+  document.querySelectorAll('[data-live]').forEach(e=>{e.textContent=unlisted?'Launch price · waiting for DexScreener':(simPrice(fs.s||proK||pd.k||open.s)?'SIMULATED · ':'LIVE · ')+new Date(now).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})});
   render();if(pd.k)renderPumpLive()},1000);
 
 /* ---------- chart data (shared by detail sheet + full screen) ---------- */
@@ -799,7 +843,7 @@ const CH={s:null,range:'1D',pts:[]};
 function pushLive(s,p){if(CH.range==='1S')return;if(CH.s===s&&CH.pts.length){const g=RANGES[CH.range][0]*1000,last=CH.pts[CH.pts.length-1];
   if(Date.now()-last[0]>=g){CH.pts.push([Date.now(),p]);CH.pts.shift()}else last[1]=p}}
 async function loadCandles(){
-  if(CH.range==='1S'){CH.pts=(SEC[CH.s]||[]).slice(-120);drawAll();return}
+  if(CH.range==='1S'){CH.pts=(SEC[CH.s]||[]).slice(-130);drawAll();return}
   const s=CH.s,rg=CH.range,[g,n]=RANGES[rg];CH.pts=[];drawAll();
   try{const r=await fetch(`https://api.exchange.coinbase.com/products/${s}-USD/candles?granularity=${g}`);if(!r.ok)throw 0;
     const j=await r.json();if(CH.s!==s||CH.range!==rg)return;
@@ -813,30 +857,68 @@ const LCOL={sl:'#ff4d4f',tp:'#2ec08b',lb:'#ab9ff2',avg:'#8a8a8e'};
 function levels(s){const L=S.orders.filter(o=>o.s===s).map(o=>({p:o.p,c:LCOL[o.t],l:OT[o.t]}));
   const h=S.hold[s];if(h&&h.qty>0)L.push({p:h.cost/h.qty,c:LCOL.avg,l:'Avg cost'});
   if(fs.draft&&fs.draft.p)L.push({p:fs.draft.p,c:LCOL[fs.draft.t],l:OT[fs.draft.t]+' (draft)',dash:'2 4'});return L}
-function drawChart(svg,full){
-  if(!svg)return;const W=svg.clientWidth,H=svg.clientHeight,pts=CH.pts;if(!W||!H)return;
-  if(pts.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" fill="#666" text-anchor="middle" font-size="14">Loading chart…</text>`;return}
-  const ys=pts.map(p=>p[1]),lv=levels(CH.s);let lo=Math.min(...ys),hi=Math.max(...ys);
-  for(const l of lv){if(l.p<lo)lo=l.p;if(l.p>hi)hi=l.p}
-  const sp=hi-lo||hi*.01||1,R=full?78:12,T=full?14:8;
-  const X=i=>i/(pts.length-1)*(W-R),Y=v=>T+(1-(v-lo)/sp)*(H-2*T);
-  svg._sc={lo,sp,H,W,T,R,n:pts.length};
-  const up=ys[ys.length-1]>=ys[0],col=up?'#2ec08b':'#ff4d4f',gid=full?'gf2':'gf';
-  const d=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
-  const lx=X(pts.length-1),ly=Y(ys[ys.length-1]);
-  let extra='';
-  if(full){ // price axis: high, low, last
-    for(const v of [hi,lo])extra+=`<text x="${W-4}" y="${Y(v)+(v===hi?12:-4)}" fill="#666" font-size="12" text-anchor="end">${usd(v)}</text>`;
-    extra+=`<rect x="${W-R+4}" y="${ly-11}" width="${R-6}" height="22" rx="6" fill="${col}"/><text x="${W-R/2+1}" y="${ly+4}" font-size="11" font-weight="800" fill="#000" text-anchor="middle">${usd(ys[ys.length-1])}</text>`;
-    if(fs.hover!=null&&fs.hover<pts.length){const hx=X(fs.hover),hy=Y(pts[fs.hover][1]);
-      extra+=`<line x1="${hx}" x2="${hx}" y1="0" y2="${H}" stroke="#555" stroke-dasharray="3 3"/><circle cx="${hx}" cy="${hy}" r="5" fill="#fff"/>`}}
-  for(const l of lv){const y=Y(l.p);
-    extra+=`<line x1="0" x2="${W-(full?R:0)}" y1="${y}" y2="${y}" stroke="${l.c}" stroke-width="1.5" stroke-dasharray="${l.dash||'6 5'}"/>`;
-    if(full)extra+=`<text x="6" y="${y-5}" fill="${l.c}" font-size="12" font-weight="700">${l.l} ${usd(l.p)}</text>`}
-  svg.innerHTML=`<defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-   <path d="${d}L${lx} ${H}L0 ${H}Z" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>${extra}
-   <circle cx="${lx}" cy="${ly}" r="9" fill="${col}" opacity=".25"/><circle cx="${lx}" cy="${ly}" r="4.5" fill="${col}"/>`;
+const LAG=1200; // second-by-second charts trail the feed slightly, so the line can glide between real samples
+// smooth curve through every real point; it never overshoots them
+function curve(P){const n=P.length;if(!n)return{d:'',at:()=>0};
+  const s=[],m=[];for(let i=0;i<n-1;i++)s[i]=(P[i+1][1]-P[i][1])/((P[i+1][0]-P[i][0])||1e-6);
+  for(let i=0;i<n;i++){const a=s[i-1],b=s[i];if(a==null||b==null){m[i]=a==null?(b||0):a;continue}
+    if(a*b<=0){m[i]=0;continue}const h0=P[i][0]-P[i-1][0],h1=P[i+1][0]-P[i][0],p=(a*h1+b*h0)/((h0+h1)||1);
+    m[i]=Math.sign(a)*2*Math.min(Math.abs(a),Math.abs(b),Math.abs(p)/2)}
+  let d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);
+  for(let i=1;i<n;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i],h=(x1-x0)/3;
+    d+=`C${(x0+h).toFixed(1)} ${(y0+m[i-1]*h).toFixed(1)} ${(x1-h).toFixed(1)} ${(y1-m[i]*h).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`}
+  return{d,at:x=>{let i=n-1;while(i>0&&P[i-1][0]>x)i--;if(!i)return P[0][1];const [x0,y0]=P[i-1],[x1,y1]=P[i],h=(x1-x0)||1e-6,t=Math.max(0,Math.min(1,(x-x0)/h)),u=1-t;
+    return u*u*(1+2*t)*y0+t*u*u*h*m[i-1]+t*t*(3-2*t)*y1-t*t*u*h*m[i]}}}
+// one renderer for every line chart. o: pts, key, live (seconds of history that scroll), time (space points by time), full, lv, price, wait
+function paint(svg,o){
+  if(!svg)return;const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const t1=Date.now()-LAG;let pts=o.pts,t0=0;
+  if(o.live&&pts.length){t0=Math.max(t1-o.live*1000,Math.min(pts[0][0],t1-15e3));let i=0;while(i<pts.length-2&&pts[i+1][0]<=t0)i++;pts=pts.slice(i);
+    if(pts.length&&pts[pts.length-1][0]<t1)pts=pts.concat([[t1,pts[pts.length-1][1]]])}
+  if(pts.length<2||(o.live&&pts[0][0]>=t1)){svg._a=null;svg.innerHTML=`<text x="${W/2}" y="${H/2}" fill="#666" text-anchor="middle" font-size="13">${o.wait||'Loading chart…'}</text>`;return}
+  let A=svg._a;const now=performance.now(),id=svg.id+'G';
+  if(!A||!svg.querySelector('.ln-l')){A=svg._a={};svg.classList.add('ln');
+    svg.innerHTML=`<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient><clipPath id="${id}c"><rect x="0" y="0"/></clipPath></defs>
+     <g clip-path="url(#${id}c)"><path class="ln-f" fill="url(#${id})"/><path class="ln-l" fill="none" stroke="currentColor" stroke-width="${o.thin?1.8:2.2}" stroke-linejoin="round" stroke-linecap="round"/></g><g class="ln-x"></g>
+     <circle class="halo" r="${o.thin?6:9}" fill="currentColor" opacity=".25"/><circle class="ln-d" r="${o.thin?3:4.5}" fill="currentColor"/>`;
+    for(const [k,q] of [['f','.ln-f'],['l','.ln-l'],['x','.ln-x'],['h','.halo'],['d','.ln-d'],['c','clipPath rect']])A[k]=svg.querySelector(q)}
+  const snap=A.key!==o.key||RM(),e=snap?1:1-Math.exp(-Math.min(200,now-(A.at||now))/200),n=pts.length;A.key=o.key;A.at=now;
+  const last=pts[n-1][1];A.v=A.v==null||snap?last:A.v+(last-A.v)*e;
+  const ys=pts.map(p=>p[1]);if(!o.live)ys[n-1]=A.v;
+  const dHi=Math.max(...ys),dLo=Math.min(...ys);let lo=dLo,hi=dHi;for(const l of o.lv||[]){if(l.p<lo)lo=l.p;if(l.p>hi)hi=l.p}
+  if(o.live){const min=(hi+lo)/2*.0004,g=min-(hi-lo);if(g>0){hi+=g/2;lo-=g/2}} // don't blow a one-cent wiggle up to full height
+  if(!(hi>lo)){hi*=1.005;lo*=.995}
+  A.lo=A.lo==null||snap?lo:A.lo+(lo-A.lo)*e;A.hi=A.hi==null||snap?hi:A.hi+(hi-A.hi)*e;
+  const sp=A.hi-A.lo||1,R=o.full?Math.max(78,usd(o.price||last).length*7+14):10,T=o.full?14:o.thin?7:10,tA=o.live?t0:pts[0][0],tB=o.live?t1:pts[n-1][0];
+  const X=i=>o.live||o.time?(pts[i][0]-tA)/((tB-tA)||1)*(W-R):i/(n-1)*(W-R),Y=v=>T+(1-(v-A.lo)/sp)*(H-2*T);
+  const C=curve(ys.map((v,i)=>[X(i),Y(v)])),hx=W-R,hy=C.at(hx),x1=X(n-1).toFixed(1),x0=X(0).toFixed(1);
+  svg._sc={lo:A.lo,sp,H,W,T,R,pts,X};
+  svg.style.color=(o.live?last:ys[n-1])>=ys[0]?'#2ec08b':'#ff4d4f';
+  A.l.setAttribute('d',C.d);A.f.setAttribute('d',`${C.d}L${x1} ${H}L${x0} ${H}Z`);
+  A.c.setAttribute('width',hx);A.c.setAttribute('height',H);
+  for(const c of [A.h,A.d]){c.setAttribute('cx',hx);c.setAttribute('cy',hy)}
+  let x='';const f=v=>v.toFixed(1);
+  if(o.full){
+    for(const [v,dy] of dHi>dLo?[[dHi,12],[dLo,-4]]:[])if(Math.abs(Y(v)+dy-4-hy)>20)x+=`<text x="${W-4}" y="${f(Y(v)+dy)}" fill="#666" font-size="12" text-anchor="end">${usd(v)}</text>`;
+    x+=`<rect x="${W-R+8}" y="${f(hy-11)}" width="${R-8}" height="22" rx="6" fill="currentColor"/><text x="${W-R/2+4}" y="${f(hy+4)}" font-size="11" font-weight="800" fill="#000" text-anchor="middle">${usd(o.price||last)}</text>`;
+    if(fs.hover!=null){const i=nearest(svg._sc,fs.hover);x+=`<line x1="${f(X(i))}" x2="${f(X(i))}" y1="0" y2="${H}" stroke="#555" stroke-dasharray="3 3"/><circle cx="${f(X(i))}" cy="${f(Y(ys[i]))}" r="5" fill="#fff"/>`}}
+  for(const l of o.lv||[]){const y=Y(l.p);
+    x+=`<line x1="0" x2="${W-(o.full?R:0)}" y1="${f(y)}" y2="${f(y)}" stroke="${l.c}" stroke-width="1.5" stroke-dasharray="${l.dash||'6 5'}"/>`;
+    if(o.full)x+=`<text x="6" y="${f(y-5)}" fill="${l.c}" font-size="12" font-weight="700">${l.l} ${usd(l.p)}</text>`}
+  if(A.xs!==x){A.xs=x;A.x.innerHTML=x}
 }
+const nearest=(sc,x)=>{let b=0;for(let i=1;i<sc.pts.length;i++)if(Math.abs(sc.X(i)-x)<Math.abs(sc.X(b)-x))b=i;return b};
+function drawChart(svg,full){const live=CH.range==='1S';
+  paint(svg,{pts:CH.pts,key:CH.s+CH.range+(CH.pts.length?1:0),live:live?120:0,full,lv:levels(CH.s),price:px(CH.s),wait:live?'Collecting live prices…':''})}
+// while a price view is open, glide the chart between updates; stops by itself when everything is closed
+let FR=0;
+function wake(){if(!FR&&!RM())FR=requestAnimationFrame(frame)}
+function frame(){FR=0;let on=false;
+  if(fs.s){on=true;drawChart($('fsChart'),true)}
+  else if($('lpx')&&$('sheet').classList.contains('on')){on=true;drawLp(lpK)}
+  else if(open.s){on=true;drawChart($('chart'))}
+  else if(pd.k&&!proK){on=true;drawPump()}
+  if(on)wake()}
 function drawAll(){if(open.s)drawChart($('chart'));if(fs.s)drawChart($('fsChart'),true)}
 function chgHTML(s){const p=px(s),pts=CH.pts,base=pts.length?pts[0][1]:P[s]&&P[s].open,ch=p&&base?p-base:0,cp=base?ch/base*100:0;
   return `<span class="${ch>=0?'pos':'neg'}">${sgn(ch)}</span><span class="tag ${ch>=0?'pos':'neg'}">${pct(cp)}</span><span class="q" style="font-weight:600">${CH.range}</span>`}
@@ -846,7 +928,7 @@ function setRange(r){CH.range=r;document.querySelectorAll('[data-r]').forEach(x=
 /* ---------- token detail sheet ---------- */
 function renderDetailLive(){
   const s=open.s,p=px(s);if(!$('dPrice'))return;
-  $('dPrice').textContent=p?usd(p):'…';$('dChg').innerHTML=chgHTML(s);
+  rollText($('dPrice'),p?usd(p):'…',{v:p||0,_k:s});$('dChg').innerHTML=chgHTML(s);
   const h=S.hold[s];const q=h?h.qty:0;
   $('dPos').innerHTML=`<div><small>Your balance</small><b>${q?qty(q)+' '+s:'0'}</b></div><div><small>Value</small><b>${p?usd(q*p,2):'—'}</b></div>
    <div><small>Avg cost</small><b>${q?usd(h.cost/q):'—'}</b></div><div><small>Unrealized P&amp;L</small><b class="${q&&p&&q*p-h.cost<0?'neg':'pos'}">${q&&p?sgn(q*p-h.cost,2):'—'}</b></div>`;
@@ -864,22 +946,41 @@ function showDetail(s){
    <div class="row2" style="margin:0"><button class="cta ghost" id="bSell">Sell</button><button class="cta" id="bBuy">Buy</button></div>`,()=>{open.s=null});
   $('sheetBody').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setRange(b.dataset.r));
   $('bBuy').onclick=()=>showOrder(s,'buy');$('bSell').onclick=()=>showOrder(s,'sell');
-  $('bFull').onclick=$('bFull2').onclick=()=>showFull(s);$('bPro').onclick=()=>{closeSheet();showPro(s)};
+  $('bFull').onclick=()=>showFull(s);$('bFull2').onclick=()=>showFull(s,true);$('bPro').onclick=()=>{closeSheet();showPro(s)};
   renderDetailLive();loadCandles().then(render);
 }
 
 /* ---------- full-screen live view with stop-loss / take-profit / limit buy ---------- */
 const fs={s:null,mode:null,hover:null,draft:null};
-function showFull(s){
+function showFull(s,orders){
   fs.s=s;fs.mode=null;fs.hover=null;fs.draft=null;if(CH.s!==s){CH.s=s;CH.pts=[];loadCandles().then(render)}
-  $('fsIc').innerHTML=icon(s);$('fsName').textContent=META[s].name;$('fsPair').textContent=s+' / USD · live';
+  $('fsIc').innerHTML=icon(s);$('fsName').textContent=META[s].name;$('fsPair').textContent=s+' / USD · '+(simPrice(s)?'simulated':'live');
   $('fsRng').innerHTML=rangeBtns();$('fsRng').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setRange(b.dataset.r));
   document.querySelectorAll('.mode [data-m]').forEach(b=>b.classList.remove('on'));
   $('fs').classList.add('on');document.body.style.overflow='hidden';
-  renderFsOrders();renderFsLive();
+  $('fsFlow').innerHTML=`<div class="flow-h"><h3>Live buys and sells</h3><small id="flW"></small></div>
+   <div class="flow-n"><span class="pos" id="flB"></span><span class="neg" id="flS"></span></div><div class="flow-bar"><i id="flBb"></i><i id="flSb"></i></div>
+   <div class="ft-h"><span>Side</span><span>Price</span><span>${esc(s)}</span><span>Value</span><span>Time</span></div><div class="ft-l" id="flL"></div>`;
+  flow.last=null;renderFlow();renderFsOrders();$('fs').scrollTop=orders?$('fsOrders').offsetTop-70:0;wake();
 }
+// live buys and sells for the coin on the full-screen view
+const flow={last:null};
+const simPrice=k=>!k?mode==='sim':isPump(k)?!!((META[k]||{}).sim||S.mine[k.slice(5)]):mode==='sim';
+function renderFlow(){const s=fs.s,box=$('flL');if(!s||!box)return;const all=TR[s]||[],now=Date.now(),win=all.filter(t=>t.t>now-6e4);
+  const b=win.reduce((a,t)=>a+(t.side==='buy'?t.usd:0),0),q=win.reduce((a,t)=>a+(t.side==='sell'?t.usd:0),0),sum=b+q,nb=win.filter(t=>t.side==='buy').length;
+  $('flW').textContent=(simPrice(s)?'Simulated · ':'Coinbase · ')+'last 60s';
+  $('flB').textContent=`${nb} ${nb===1?'buy':'buys'} · $${cmp(b)}`;$('flS').textContent=`$${cmp(q)} · ${win.length-nb} ${win.length-nb===1?'sell':'sells'}`;
+  $('flBb').style.flexGrow=sum?Math.max(.02,b/sum):.5;$('flSb').style.flexGrow=sum?Math.max(.02,q/sum):.5;
+  const from=flow.last?all.lastIndexOf(flow.last)+1:0,fresh=all.slice(from),first=!flow.last;
+  if(!fresh.length){if(first&&!box.firstChild)box.innerHTML='<div class="empty" style="padding:16px">Waiting for the next trade…</div>';return}
+  if(first)box.innerHTML='';flow.last=all[all.length-1];
+  const G=[];for(const t of fresh.slice(-60)){const g=G[G.length-1];if(g&&g.side===t.side&&g.price===t.price){g.qty+=t.qty;g.usd+=t.usd;g.t=t.t}else G.push({...t})} // one big order often fills in pieces
+  for(const t of G){const d=document.createElement('div');d.className='ft'+(first?'':' in');
+    d.innerHTML=`<span class="${t.side==='buy'?'pos':'neg'}">${t.side==='buy'?'Buy':'Sell'}</span><span>${usd(t.price)}</span><span>${cmpq(+t.qty.toPrecision(4))}</span><span>${t.usd>=1e3?'$'+cmp(t.usd):t.usd<.01?'<$0.01':usd(t.usd,t.usd<10?2:0)}</span><span class="q" style="font-size:12px">${hms(t.t)}</span>`;box.prepend(d)}
+  while(box.children.length>60)box.lastChild.remove()}
+setInterval(()=>{if(fs.s)renderFlow()},700);
 function closeFull(){fs.s=null;fs.draft=null;$('fs').classList.remove('on');document.body.style.overflow='';render()}
-function renderFsLive(){const s=fs.s,p=px(s);$('fsPrice').textContent=p?usd(p):'…';$('fsChg').innerHTML=chgHTML(s);
+function renderFsLive(){const s=fs.s,p=px(s);rollText($('fsPrice'),p?usd(p):'…',{v:p||0,_k:s});$('fsChg').innerHTML=chgHTML(s);
   $('fsSell').disabled=!(S.hold[s]&&S.hold[s].qty>0);drawChart($('fsChart'),true);
   document.querySelectorAll('[data-hint]').forEach(e=>e.textContent=hint(e.dataset.hint))}
 function hint(t){const s=fs.s,p=px(s),h=S.hold[s],o=S.orders.find(o=>o.s===s&&o.t===t);
@@ -920,11 +1021,11 @@ function placeOrder(t){const s=fs.s,p=px(s),ex=S.orders.find(o=>o.s===s&&o.t===t
 { // chart touch: read prices, or place a level when a "tap to place" mode is on
   const c=$('fsChart');
   const at=e=>{const sc=c._sc;if(!sc)return null;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-    return {i:Math.max(0,Math.min(sc.n-1,Math.round(x/(sc.W-sc.R)*(sc.n-1)))),p:sc.lo+(1-(y-sc.T)/(sc.H-2*sc.T))*sc.sp}};
+    return {x,pt:sc.pts[nearest(sc,x)],p:sc.lo+(1-(y-sc.T)/(sc.H-2*sc.T))*sc.sp}};
   const move=e=>{const a=at(e);if(!a)return;
     if(fs.mode){const v=+a.p.toPrecision(6);fs.draft={t:fs.mode,p:v};const i=$('in-'+fs.mode);if(i&&!i.disabled)i.value=v;
       $('fsRead').textContent=OT[fs.mode]+': '+usd(v)+' — release, then tap Set';}
-    else{fs.hover=a.i;const pt=CH.pts[a.i];if(pt)$('fsRead').textContent=usd(pt[1])+' · '+new Date(pt[0]).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
+    else{fs.hover=a.x;const pt=a.pt;if(pt)$('fsRead').textContent=usd(pt[1])+' · '+(CH.range==='1S'?hms(pt[0]):new Date(pt[0]).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}
     renderFsLive()};
   c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);move(e)});
   c.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='mouse')move(e)});
@@ -1200,29 +1301,22 @@ function renderPumpList(){
    <button class="go" id="getSol2">Get SOL</button></div>`;
   $('getSol2').onclick=()=>showOrder('SOL','buy');
   $('pumpHead').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pTab=b.dataset.p;renderPumpList()});
-  $('pumpList').innerHTML=ks.length?ks.map(k=>{const m=META[k],p=px(k),c=(m.ch||{}).h24||0,mc0=S.mine[k.slice(5)],mc=mc0&&!mc0.stealth?mc0:null;
+  setHTML($('pumpList'),ks.length?ks.map(k=>{const m=META[k],p=px(k),c=(m.ch||{}).h24||0,mc0=S.mine[k.slice(5)],mc=mc0&&!mc0.stealth?mc0:null;
     return `<button class="card" data-s="${k}">${icon(k)}<div><div class="nm">${esc(m.name)}${mc?' <span class="pumptag">yours</span>':''}</div><div class="q">$${esc(m.sym)} · MC $${cmp(m.mc||0)}${m.created?' · '+age(m.created):''}${S.hold[k]?' · held':''}</div>
     ${mc?`<div class="bar sm"><i style="width:${curvePct(mc).toFixed(1)}%"></i></div>`:''}</div>
     <div class="r"><b class="${tickFx(k,p)}">${tiny(p)}</b><span class="${c>=0?'pos':'neg'}">${Math.abs(c)>=1e4?((c>0?'+':'-')+cmp(Math.abs(c))+'%'):pct(c)}</span></div></button>`}).join('')
-    :`<div class="empty">${pTab==='new'?'Waiting for the next launch…':pumpMode==='connecting'?'Loading pump.fun tokens…':'No tokens match.'}</div>`;
+    :`<div class="empty">${pTab==='new'?'Waiting for the next launch…':pumpMode==='connecting'?'Loading pump.fun tokens…':'No tokens match.'}</div>`);
 }
 const pd={k:null,view:'1s'};
-function lineSVG(svg,pts,gid){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H||pts.length<2){svg.innerHTML='';return}
-  const t0=pts[0][0],t1=pts[pts.length-1][0],ys=pts.map(x=>x[1]),lo=Math.min(...ys),hi=Math.max(...ys),sp=hi-lo||hi*.01||1;
-  const X=t=>(t-t0)/((t1-t0)||1)*(W-12),Y=v=>8+(1-(v-lo)/sp)*(H-16),col=ys[ys.length-1]>=ys[0]?'#2ec08b':'#ff4d4f';
-  const d=pts.map((x,i)=>(i?'L':'M')+X(x[0]).toFixed(1)+' '+Y(x[1]).toFixed(1)).join(''),lx=X(t1),ly=Y(ys[ys.length-1]);
-  svg.innerHTML=`<defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-   <path d="${d}L${lx} ${H}L0 ${H}Z" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>
-   <circle cx="${lx}" cy="${ly}" r="9" fill="${col}" opacity=".25"/><circle cx="${lx}" cy="${ly}" r="4.5" fill="${col}"/>`}
 function drawPump(){const svg=$('pChart'),k=pd.k;if(!svg||!k)return;const a=k.slice(5),p=px(k),c=META[k].ch||{},now=Date.now(),mc=S.mine[a];if(!p)return;
-  if(pd.view==='1s'&&SEC[k]&&SEC[k].length>=3)return lineSVG(svg,SEC[k].slice(-120).concat([[now,p]]),'gp');
-  if(mc){const sol=px('SOL')||0;return lineSVG(svg,mc.pts.map(x=>[x[0],x[1]*sol]).concat([[now,p]]),'gp')}
+  if(pd.view==='1s')return paint(svg,{pts:(SEC[k]||[]).slice(-130),key:k+'1s',live:120,wait:'Collecting live prices…'});
+  if(mc){const sol=px('SOL')||0;return paint(svg,{pts:mc.pts.map(x=>[x[0],x[1]*sol]).concat([[now,p]]),key:k+'all',time:1})}
   const live=(PUMP[a].pts||[]),fresh=META[k].fresh;
   const pts=fresh?live.concat([[now,p]]):[[now-864e5,p/(1+(c.h24||0)/100)],[now-216e5,p/(1+(c.h6||0)/100)],[now-36e5,p/(1+(c.h1||0)/100)],[now-3e5,p/(1+(c.m5||0)/100)]]
     .concat(live.filter(x=>x[0]>now-3e5),[[now,p]]);
-  lineSVG(svg,pts,'gp')}
+  paint(svg,{pts,key:k+'all',time:1})}
 function renderPumpLive(){const k=pd.k;if(!k||!$('pPrice'))return;const a=k.slice(5),m=META[k],p=px(k),u=PUMP[a],c=m.ch||{},mc=S.mine[a];
-  $('pPrice').textContent=p?tiny(p):'…';$('pSol').textContent=u?fmtSol(u.priceSol)+' per token':'';
+  rollText($('pPrice'),p?tiny(p):'…',{v:p||0,_k:k});$('pSol').textContent=u?fmtSol(u.priceSol)+' per token':'';
   $('pCh').innerHTML=[['5m',c.m5],['1h',c.h1],['6h',c.h6],['24h',c.h24]].map(([l,v])=>`<div><small>${l}</small><b class="${(v||0)>=0?'pos':'neg'}">${Math.abs(v||0)>=1e4?((v>0?'+':'-')+cmp(Math.abs(v))+'%'):pct(v||0)}</b></div>`).join('');
   $('pStats').innerHTML=mc?`<div><small>Market cap</small><b>$${cmp(m.mc||0)}</b></div><div><small>SOL in curve</small><b>${fmtSol(mc.vSol-V_SOL)}</b></div><div><small>Volume</small><b>$${cmp(m.vol||0)}</b></div><div><small>Holders</small><b>${holders(mc)}</b></div>`
     :`<div><small>Market cap</small><b>$${cmp(m.mc||0)}</b></div><div><small>Liquidity</small><b>$${cmp(m.liq||0)}</b></div><div><small>24h volume</small><b>$${cmp(m.vol||0)}</b></div><div><small>Age</small><b>${age(m.created)||'—'}</b></div>`;
@@ -1482,7 +1576,7 @@ function buildCandles(k,tf,n){const now=Date.now(),end=Math.floor(now/tf)*tf,sta
 function drawPro(){const svg=$('proSvg'),k=proK;if(!svg||!k)return;const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
   const cur0=px(k)||0,R=Math.max(58,priceTxt(k,cur0*1.02).length*6.7+14),tf=proTf*1000,n=Math.max(20,Math.min(160,Math.floor((W-R)/(W<420?6:8)))),{C,start}=buildCandles(k,tf,n),cw=(W-R)/n;
   svg._g={start,tf,n,cw};const p=px(k);
-  $('proPrice').textContent=p?priceTxt(k,p):'…';
+  rollText($('proPrice'),p?priceTxt(k,p):'…',{v:p||0,_k:k});
   const first=C.find(x=>x.o!=null),chg=first&&p?(p/first.o-1)*100:0;
   $('proChg').innerHTML=`<span class="tag ${chg>=0?'pos':'neg'}">${pct(chg)}</span><span class="q" style="font-weight:600">${n} × ${proTf<60?proTf+'s':'1m'}</span>`;
   const vis=C.filter(x=>x.o!=null);if(!vis.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" fill="#666" text-anchor="middle" font-size="14">Collecting live data…</text>`;renderTape();return}
@@ -2419,35 +2513,33 @@ let MODE='wallet';
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setMode(m){MODE=m;document.body.classList.toggle('mode-casino',m==='casino');document.body.classList.toggle('mode-wallet',m!=='casino');
   const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=m==='casino'?'#1a0830':'#000000'}
-function renderTape(){const t=$('tape');if(!t||MODE!=='wallet')return;
-  if(!t._b){if(!SYMS.some(s=>px(s)))return;t.innerHTML='<div class="tr">'+SYMS.map(s=>`<button data-tk="${s}" aria-label="Open ${s} market"><b>${s}</b><em></em><i></i></button>`).join('')+'</div>';t._b=1;
+function renderTicker(){const t=$('tape');if(!t||MODE!=='wallet')return;
+  if(!t._b){if(!SYMS.some(s=>px(s)))return;const set=h=>SYMS.map(s=>`<button data-tk="${s}" ${h?'aria-hidden="true" tabindex="-1"':`aria-label="Open ${s} market"`}><b>${s}</b><em></em><i></i></button>`).join('');
+    t.innerHTML='<div class="tr">'+set()+set(1)+'</div>';t._b=1; // two copies, so the strip loops without a gap
     t.onclick=e=>{const b=e.target.closest('[data-tk]');if(b&&px(b.dataset.tk))showFull(b.dataset.tk)}}
-  t.querySelectorAll('[data-tk]').forEach(e=>{const s=e.dataset.tk,p=px(s);if(!p)return;const o=P[s].open||p,c=(p/o-1)*100;
-    e.querySelector('em').textContent=usd(p);const i=e.querySelector('i');i.textContent=pct(c);i.className=c>=0?'pos':'neg'})}
+  t.querySelectorAll('[data-tk]').forEach(e=>{const s=e.dataset.tk,p=px(s);if(!p)return;const o=P[s].open||p,c=(p/o-1)*100,x=usd(p),em=e.children[1],i=e.children[2];
+    if(em.textContent!==x){em.textContent=x;if(!(em._w>=x.length)){em._w=x.length;em.style.minWidth=x.length+'ch'}} // fixed width: a price change can't shove the strip
+    if(i.textContent!==pct(c)){i.textContent=pct(c);i.className=c>=0?'pos':'neg'}})}
 let LPT=null;
 function liveBox(){return `<div class="livepx" id="lpx"><div class="lp-top"><div class="lp-p" id="lpP">—</div><div class="lp-c" id="lpC"></div></div>
-  <canvas class="lp-s" id="lpS"></canvas><div class="lp-b"><span class="ld"></span><span id="lpT">LIVE</span><button id="lpR" aria-label="Refresh price"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>REFRESH</button></div>
+  <svg class="lp-s" id="lpS"></svg><div class="lp-b"><span class="ld"></span><span id="lpT">LIVE</span><button id="lpR" aria-label="Refresh price"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button><button id="lpX" aria-label="Full screen: live buys and sells"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   <div class="lp-q" id="lpQ"></div></div>`}
-function startLive(k,onTick){clearInterval(LPT);let last=null,upd=0;
+let lpK=null;
+function startLive(k,onTick){clearInterval(LPT);lpK=k;let last=null,upd=Date.now();
   const tick=()=>{if(!$('lpx'))return clearInterval(LPT);const p=px(k);
-    const el=$('lpP');if(p){el.textContent=usd(p);if(last!=null&&p!==last){el.classList.remove('up','dn');void el.offsetWidth;el.classList.add(p>last?'up':'dn');upd=Date.now()}last=p;
+    if(p){rollText($('lpP'),priceTxt(k,p),{v:p,_k:k});if(p!==last)upd=Date.now();last=p;
       const o=(P[k]&&P[k].open)||p,c=(p/o-1)*100,cc=$('lpC');cc.textContent=pct(c)+' 24h';cc.className='lp-c '+(c>=0?'pos':'neg')}
-    else el.textContent='Waiting for price…';
-    $('lpT').textContent='LIVE · '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'})+(upd?' · moved '+Math.max(0,Math.round((Date.now()-upd)/1000))+'s ago':'');
+    else $('lpP').textContent='Waiting for price…';
+    const idle=Math.round((Date.now()-upd)/1000);
+    $('lpT').textContent=(simPrice(k)?'SIMULATED':'LIVE')+(idle>=5?` · no change for ${idle}s`:'');
     drawLp(k);onTick&&onTick()};
+  $('lpX').onclick=()=>isPump(k)?showPro(k):showFull(k);
   $('lpR').onclick=async()=>{const b=$('lpR');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');
     if(!isPump(k)&&SYMS.includes(k)){try{const r=await fetch(`https://api.exchange.coinbase.com/products/${k}-USD/stats`);if(r.ok){const j=await r.json();if(+j.last)P[k]={price:+j.last,open:+j.open||+j.last}}}catch(e){}}
     else if(isPump(k))try{pumpRefresh(true)}catch(e){}
     tick();toast('Price refreshed')};
-  tick();LPT=setInterval(tick,1000)}
-function drawLp(k){const c=$('lpS');if(!c)return;const w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;if(!w)return;
-  if(c.width!==w*d){c.width=w*d;c.height=h*d}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
-  const a=(SEC[k]||[]).slice(-90).map(x=>x[1]);if(a.length<2){g.fillStyle='#7d8794';g.font='11px monospace';g.fillText('collecting live ticks…',0,h/2+4);return}
-  let lo=Math.min(...a),hi=Math.max(...a);if(hi===lo){hi*=1.0005;lo*=.9995}const up=a[a.length-1]>=a[0],col=up?'#16c784':'#ea3943';
-  const X=i=>i/(a.length-1)*w,Y=v=>h-3-(v-lo)/(hi-lo)*(h-6);
-  g.beginPath();a.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));g.strokeStyle=col;g.lineWidth=1.6;g.stroke();
-  g.lineTo(w,h);g.lineTo(0,h);g.closePath();const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,col+'33');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.fill();
-  g.beginPath();g.arc(X(a.length-1),Y(a[a.length-1]),3,0,7);g.fillStyle=col;g.fill()}
+  tick();wake();LPT=setInterval(tick,500)}
+function drawLp(k){paint($('lpS'),{pts:(SEC[k]||[]).slice(-100),key:'lp'+k,live:90,thin:1,wait:'Collecting live prices…'})}
 function winFx(net,bet){if(!(net>0))return;const big=bet>0&&net>=bet*10||net>=1e4;
   let w=$('winfx');if(!w){w=document.createElement('div');w.id='winfx';document.body.appendChild(w)}
   const n=RM()?0:big?46:Math.min(26,10+Math.round(Math.log10(net+1)*4));
@@ -2481,7 +2573,7 @@ function rocket(cb){if(RM()){cb();return}
 function reboot(cb){if(RM()){cb();return}const R=document.createElement('div');R.id='reboot';
   R.innerHTML='<div>&gt; leaving SweatHouse…</div><div>&gt; reconnecting market feeds</div><div>&gt; LARP TERMINAL online ✓</div>';
   document.body.appendChild(R);setTimeout(cb,380);setTimeout(()=>R.remove(),950)}
-setInterval(renderTape,1000);
+setInterval(renderTicker,1000);
 
 /* ---------- side menu + casino header ---------- */
 function openDrawer(){const inC=MODE==='casino';$('dHead').textContent=inC?'SWEATHOUSE':'LARP TERMINAL';
